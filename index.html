@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>EthicaHack — Ethical Hacking Knowledge Hub</title>
+  <meta name="description" content="High‑level, responsible ethical hacking hub: legal basics, OS, tools, books, labs, resources, and history. No unauthorized guidance." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --fg:#111111;
+      --muted:#666666;
+      --border:#e9e9e9;
+      --card:#ffffff;
+      --shadow: 0 12px 30px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.04);
+      --shadow-soft: 0 6px 18px rgba(0,0,0,.06);
+      --accent:#000000; /* monochrome accent */
+      --focus: 0 0 0 3px rgba(0,0,0,.15);
+      --radius:16px;
+      --radius-sm:10px;
+      --gap: clamp(14px, 1.8vw, 22px);
+      --maxw: 1200px;
+      --padX: clamp(16px, 4vw, 28px);
+      --headerH: 60px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      -webkit-text-size-adjust: 100%;
+      text-rendering: optimizeLegibility;
+    }
+    /* Fluid type */
+    h1{ font-size: clamp(28px, 5vw, 46px); line-height:1.15; letter-spacing:-.4px; margin: 10px 0 8px }
+    h2.section-title{ font-size: clamp(20px, 2.5vw, 24px); margin: 6px 0 14px }
+    h3{ font-size: clamp(17px, 2vw, 18px) }
+
+    a{color:var(--fg); text-decoration: underline;}
+    a:hover{opacity:.85}
+    a:focus-visible, button:focus-visible, input:focus-visible{
+      outline: none; box-shadow: var(--focus);
+    }
+
+    .container{max-width:var(--maxw); margin:0 auto; padding: 0 var(--padX);}
+
+    /* Header / Nav */
+    .header{
+      position: sticky; top:0; z-index: 100;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; gap:12px; min-height: var(--headerH);
+    }
+    .logo{
+      font-weight:800; letter-spacing:.2px; font-size: 20px;
+      display:flex; align-items:center; gap:8px; white-space: nowrap;
+    }
+    .logo .dot{width:10px; height:10px; background:#000; border-radius:50%; box-shadow: 0 0 0 6px rgba(0,0,0,.08);}
+
+    .links{display:flex; gap:12px; flex-wrap:wrap; margin-left: 8px}
+    .links a{ text-decoration:none; color:#111; padding:8px 10px; border-radius:8px; border:1px solid transparent}
+    .links a:hover{ border-color: var(--border); background:#fafafa}
+
+    .flex-spacer{flex:1}
+
+    .search{
+      position:relative; min-width: 280px;
+    }
+    .search input{
+      width:100%; padding:12px 40px 12px 14px; border-radius: 999px;
+      border:1px solid var(--border); background:#fff; color:var(--fg);
+      box-shadow: var(--shadow-soft);
+      height: 40px;
+    }
+    .search .icon{
+      position:absolute; right:12px; top:50%; transform:translateY(-50%);
+      opacity:.55; font-size:18px;
+    }
+
+    /* Mobile menu */
+    .menu-toggle{
+      display:none; align-items:center; justify-content:center;
+      width:40px; height:40px; border:1px solid #111; background:#111; color:#fff;
+      border-radius: 10px; box-shadow: var(--shadow-soft); cursor:pointer;
+    }
+    .menu-toggle[aria-expanded="true"]{ background:#fff; color:#111 }
+
+    .menu-panel{
+      display:none; position: fixed; top: calc(var(--headerH)); left:0; right:0;
+      background:#fff; border-top:1px solid var(--border); box-shadow: var(--shadow);
+      padding: 12px var(--padX) 16px; z-index: 99;
+    }
+    .menu-panel.open{ display:block }
+    .menu-panel .m-links{ display:flex; flex-wrap:wrap; gap:10px }
+    .menu-panel .m-links a{
+      text-decoration:none; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:#fff;
+    }
+    .menu-panel .search{ margin-top: 10px; min-width: 0; width:100% }
+
+    /* Hero with subtle grid lines and shapes */
+    .hero{
+      position:relative; overflow:hidden; border-bottom: 1px solid var(--border);
+      background:
+        repeating-linear-gradient(90deg, #f7f7f7, #f7f7f7 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(0deg,  #f7f7f7, #f7f7f7 1px, transparent 1px, transparent 18px),
+        var(--bg);
+    }
+    .hero-inner{ padding: clamp(40px, 7vw, 70px) 0 32px; }
+    .hero p.lead{ color:var(--muted); font-size: clamp(15px, 2.2vw, 18px); max-width: 820px; margin: 0 0 14px}
+    .cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 8px}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px;
+      border-radius: 999px; padding: 10px 16px; border:1px solid #111; background:#111; color:#fff;
+      text-decoration:none; box-shadow: var(--shadow); min-height: 40px;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn-outline{ background:#fff; color:#111; border-color:#111;}
+    .note{
+      margin-top:10px; font-size: 13px; color:#555; background:#fff; border:1px dashed var(--border);
+      padding:10px 12px; border-radius: var(--radius-sm);
+    }
+    .shapes{ pointer-events:none; }
+    .shape{ position:absolute; filter: blur(1px); opacity:.08; background:#000; border-radius: 50%; }
+    .shape.s1{ width:280px; height:280px; top:-60px; right:-60px; box-shadow: 0 0 0 18px rgba(0,0,0,.06)}
+    .shape.s2{ width:180px; height:180px; bottom:-50px; left:-30px; box-shadow: 0 0 0 12px rgba(0,0,0,.05)}
+
+    /* Sections / cards */
+    section{ padding: clamp(28px, 6vw, 50px) 0 }
+    .grid{ display:grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
+    .card{
+      background: var(--card); border:1px solid var(--border); border-radius: var(--radius);
+      padding: clamp(14px, 2vw, 18px); box-shadow: var(--shadow);
+    }
+    .card p{ margin: 6px 0; color:#444 }
+    .meta{ font-size: 13px; color:#777 }
+    .tags{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px }
+    .tag{ padding: 3px 8px; border:1px solid var(--border); border-radius: 999px; font-size: 12px; background:#fff }
+    .kbd{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; padding:2px 6px; border:1px solid var(--border); border-radius: 6px; background:#fafafa }
+    .hr{ height:1px; background: var(--border); margin: clamp(18px, 4vw, 28px) 0 }
+    .two-col{ display:grid; grid-template-columns: 1.2fr .8fr; gap: var(--gap) }
+
+    /* Timeline */
+    .timeline{ border-left:2px solid #111; padding-left: 16px; margin-left: 6px }
+    .event{ position:relative; margin: 14px 0; }
+    .event::before{
+      content:""; position:absolute; left:-22px; top:4px; width:10px; height:10px; background:#111; border-radius:50%;
+      box-shadow: 0 0 0 6px rgba(0,0,0,.08);
+    }
+    .event h4{ margin: 0 0 4px; font-size: clamp(15px, 2vw, 16px) }
+
+    /* Footer */
+    footer{ border-top: 1px solid var(--border); padding: 22px 0; color:#555; font-size: 14px }
+
+    /* Back to top */
+    .to-top{
+      position: fixed; right: 16px; bottom: 16px; z-index: 40;
+      display:none; align-items:center; gap:8px; background:#111; color:#fff; border:1px solid #111; border-radius: 999px;
+      padding: 10px 14px; box-shadow: var(--shadow-soft); cursor:pointer; min-height: 40px;
+    }
+    .to-top.show{ display:flex }
+
+    /* Helpers */
+    .hidden{ display:none !important }
+    img, svg, video{ max-width:100%; height:auto; }
+
+    /* Responsive tweaks */
+    @media (max-width: 980px){
+      .two-col{ grid-template-columns: 1fr }
+    }
+    @media (max-width: 860px){
+      .links--desktop{ display:none }
+      .search--desktop{ display:none }
+      .menu-toggle{ display:inline-flex }
+      .shape{ display:none } /* simplify hero on small screens */
+      .nav{ min-height: 56px }
+      .search input{ height: 38px; padding:10px 38px 10px 12px }
+    }
+
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior:auto }
+      *{ animation: none !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* 1920×1080 friendly wide layout */
+    @media (min-width: 1400px){
+      :root{
+        /* 1920px viewport => content 1864px + 28px padding each side = 1920px total */
+        --maxw: min(1864px, calc(100vw - 2*var(--padX)));
+      }
+      /* Full first fold look on big screens */
+      .hero{
+        min-height: calc(100vh - var(--headerH));
+        display: flex;
+        align-items: center;
+      }
+      .hero-inner{
+        padding-top: clamp(24px, 5vh, 48px);
+        padding-bottom: clamp(24px, 5vh, 48px);
+        width: 100%;
+      }
+      /* Slightly wider cards for large monitors */
+      .grid{
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="container nav">
+      <div class="logo"><span class="dot"></span>EthicaHack</div>
+
+      <!-- Desktop links -->
+      <nav class="links links--desktop" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#legal">Legal & Ethics</a>
+        <a href="#oses">OS</a>
+        <a href="#tools">Tools</a>
+        <a href="#books">Books</a>
+        <a href="#labs">Labs</a>
+        <a href="#learn">Websites</a>
+        <a href="#history">History</a>
+      </nav>
+
+      <div class="flex-spacer"></div>
+
+      <!-- Desktop search -->
+      <div class="search search--desktop">
+        <input id="site-search" type="search" placeholder="Search topics, tools, books..." aria-label="Search" />
+        <span class="icon">🔎</span>
+      </div>
+
+      <!-- Mobile toggle -->
+      <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Toggle menu">☰</button>
+    </div>
+
+    <!-- Mobile menu panel -->
+    <div id="menuPanel" class="menu-panel" hidden>
+      <nav class="m-links" aria-label="Mobile">
+        <a href="#overview">Overview</a>
+        <a href="#legal">Legal & Ethics</a>
+        <a href="#oses">OS</a>
+        <a href="#tools">Tools</a>
+        <a href="#books">Books</a>
+        <a href="#labs">Labs</a>
+        <a href="#learn">Websites</a>
+        <a href="#history">History</a>
+      </nav>
+      <div class="search">
+        <input id="site-search-m" type="search" placeholder="Search topics, tools, books..." aria-label="Search" />
+        <span class="icon">🔎</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="shapes">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+    </div>
+    <div class="container hero-inner">
+      <span class="tag">⚪︎ Black & White UI</span>
+      <h1>Ethical Hacking — Learn the responsible way</h1>
+      <p class="lead">
+        A high-level knowledge hub for aspiring ethical hackers. Explore legal/ethical foundations,
+        popular security OS, widely-used tools, must‑read books, legit practice labs, trusted websites,
+        and key milestones in hacking history. This site avoids any instructions for illegal access.
+      </p>
+      <div class="cta">
+        <a class="btn" href="#tools">Explore Tools</a>
+        <a class="btn btn-outline" href="#legal">Read Ethics</a>
+      </div>
+      <div class="note">
+        Use only in authorized scopes. Always get explicit written permission before testing systems. Practice in labs/CTFs.
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="overview">
+      <h2 class="section-title">What is Ethical Hacking?</h2>
+      <div class="two-col">
+        <div class="card searchable">
+          <h3>Definition</h3>
+          <p>Ethical hacking (a.k.a. penetration testing, red teaming) is the authorized practice of evaluating the security of systems to help fix vulnerabilities before attackers exploit them.</p>
+          <div class="tags">
+            <span class="tag">authorization</span>
+            <span class="tag">defense</span>
+            <span class="tag">risk reduction</span>
+          </div>
+        </div>
+        <div class="card searchable">
+          <h3>Scope & Permission</h3>
+          <p>Always define scope, rules of engagement, data handling, and reporting. Get signed approval from the asset owner before any testing activity.</p>
+          <p class="meta">Tip: Use a <span class="kbd">Rules of Engagement</span> document and a clear <span class="kbd">Scope</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <section id="legal">
+      <h2 class="section-title">Legal & Ethical Principles</h2>
+      <div class="grid">
+        <div class="card searchable">
+          <h3>Act within the law</h3>
+          <p>Comply with local and international laws. Unauthorized access is illegal. Check your country’s regulations and organizational policies.</p>
+        </div>
+        <div class="card searchable">
+          <h3>Consent & Authorization</h3>
+          <p>Get explicit written permission from the system owner. Keep approvals and scope documents.</p>
+        </div>
+        <div class="card searchable">
+          <h3>Do no harm</h3>
+          <p>Avoid disruptive tests in production. Prefer test/staging environments. Respect data privacy and confidentiality.</p>
+        </div>
+        <div class="card searchable">
+          <h3>Responsible Disclosure</h3>
+          <p>Report findings privately to the owner. Follow coordinated disclosure timelines. Never share exploit details publicly without consent.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <section id="oses">
+      <h2 class="section-title">Security OS (with official links)</h2>
+      <div class="grid">
+        <div class="card searchable">
+          <h3>🐉 Kali Linux</h3>
+          <p>Debian-based distro with a large collection of security tools for penetration testing and forensics.</p>
+          <p class="meta"><a href="https://www.kali.org" target="_blank" rel="noopener">kali.org</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>🦜 Parrot Security</h3>
+          <p>Security, privacy, and development focused distro with lightweight footprint.</p>
+          <p class="meta"><a href="https://www.parrotsec.org" target="_blank" rel="noopener">parrotsec.org</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>⚫ BlackArch</h3>
+          <p>Arch Linux based distribution with an extensive security tool repository.</p>
+          <p class="meta"><a href="https://blackarch.org" target="_blank" rel="noopener">blackarch.org</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <section id="tools">
+      <h2 class="section-title">Popular Tools (high‑level, ethical use)</h2>
+      <div class="grid">
+        <div class="card searchable">
+          <h3>🔍 Nmap</h3>
+          <p>Network mapper for discovering hosts and services; useful for inventory and exposure checks.</p>
+          <p class="meta"><a href="https://nmap.org" target="_blank" rel="noopener">nmap.org</a> • Use in authorized scopes only</p>
+        </div>
+        <div class="card searchable">
+          <h3>📡 Wireshark</h3>
+          <p>Protocol analyzer to capture and inspect network traffic for troubleshooting and forensic analysis.</p>
+          <p class="meta"><a href="https://www.wireshark.org" target="_blank" rel="noopener">wireshark.org</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>🧪 Burp Suite</h3>
+          <p>Web security testing toolkit and proxy for analyzing and testing HTTP/S traffic.</p>
+          <p class="meta"><a href="https://portswigger.net/burp" target="_blank" rel="noopener">portswigger.net/burp</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>🧰 Metasploit Framework</h3>
+          <p>Penetration testing framework for validating vulnerabilities in controlled labs with permission.</p>
+          <p class="meta"><a href="https://docs.rapid7.com/metasploit/" target="_blank" rel="noopener">docs.rapid7.com/metasploit</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>🛡️ OWASP ZAP</h3>
+          <p>Open-source web application security scanner and proxy for dev and security teams.</p>
+          <p class="meta"><a href="https://www.zaproxy.org" target="_blank" rel="noopener">zaproxy.org</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>🕵️ Nikto</h3>
+          <p>Web server scanner that checks for common misconfigurations and outdated components.</p>
+          <p class="meta"><a href="https://cirt.net/Nikto2" target="_blank" rel="noopener">cirt.net/Nikto2</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>🔐 John the Ripper</h3>
+          <p>Password auditing tool for verifying password policy strength in an approved environment.</p>
+          <p class="meta"><a href="https://www.openwall.com/john/" target="_blank" rel="noopener">openwall.com/john</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>📶 Aircrack‑ng</h3>
+          <p>Wireless security suite used to evaluate Wi‑Fi configurations on networks you own or are authorized to test.</p>
+          <p class="meta"><a href="https://www.aircrack-ng.org" target="_blank" rel="noopener">aircrack-ng.org</a></p>
+        </div>
+      </div>
+      <p class="meta" style="margin-top:10px">For usage, prefer official docs and practice on legal labs; avoid any unauthorized systems.</p>
+    </section>
+
+    <div class="hr"></div>
+
+    <section id="books">
+      <h2 class="section-title">Books (with official/publisher links)</h2>
+      <div class="grid">
+        <div class="card searchable">
+          <h3>The Web Application Hacker’s Handbook (2e)</h3>
+          <p>Deep dive into web app vulnerabilities and testing methodology.</p>
+          <p class="meta"><a href="https://www.wiley.com/en-us/The+Web+Application+Hacker%27s+Handbook%2C+2nd+Edition-p-9781118026472" target="_blank" rel="noopener">Wiley</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>Hacking: The Art of Exploitation (2e)</h3>
+          <p>Foundational concepts in systems, memory, and exploitation — theory first.</p>
+          <p class="meta"><a href="https://nostarch.com/hacking2.htm" target="_blank" rel="noopener">No Starch Press</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>Penetration Testing: A Hands‑On Introduction</h3>
+          <p>Beginner‑friendly overview of pentesting workflow and tooling.</p>
+          <p class="meta"><a href="https://nostarch.com/pentesting" target="_blank" rel="noopener">No Starch Press</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>Linux Basics for Hackers</h3>
+          <p>Practical Linux skills tailored for security workflows.</p>
+          <p class="meta"><a href="https://nostarch.com/linuxbasicsforhackers" target="_blank" rel="noopener">No Starch Press</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>OWASP Web Security Testing Guide</h3>
+          <p>Open, community‑driven manual for web security testing.</p>
+          <p class="meta"><a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener">OWASP</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>The Hacker Playbook (series)</h3>
+          <p>Play‑by‑play style scenarios for ethical testing methodologies.</p>
+          <p class="meta"><a href="https://thehackerplaybook.com/" target="_blank" rel="noopener">thehackerplaybook.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <section id="labs">
+      <h2 class="section-title">Safe Practice Labs</h2>
+      <div class="grid">
+        <div class="card searchable">
+          <h3>OWASP Juice Shop</h3>
+          <p>Intentionally vulnerable web app for hands‑on learning.</p>
+          <p class="meta"><a href="https://owasp.org/www-project-juice-shop/" target="_blank" rel="noopener">owasp.org/juice-shop</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>DVWA (Damn Vulnerable Web App)</h3>
+          <p>Local lab to practice common web vulnerabilities safely.</p>
+          <p class="meta"><a href="https://github.com/digininja/DVWA" target="_blank" rel="noopener">github.com/digininja/DVWA</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>Metasploitable</h3>
+          <p>Deliberately vulnerable VM for testing in isolation.</p>
+          <p class="meta"><a href="https://sourceforge.net/projects/metasploitable/" target="_blank" rel="noopener">Metasploitable</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>WebGoat</h3>
+          <p>OWASP’s insecure app for learning web app security.</p>
+          <p class="meta"><a href="https://owasp.org/www-project-webgoat/" target="_blank" rel="noopener">OWASP WebGoat</a></p>
+        </div>
+      </div>
+      <p class="meta">Run labs in VMs/containers, offline/VPN-isolated where possible. Never test outside the approved environment.</p>
+    </section>
+
+    <div class="hr"></div>
+
+    <section id="learn">
+      <h2 class="section-title">Websites & Platforms</h2>
+      <div class="grid">
+        <div class="card searchable">
+          <h3>PortSwigger Web Security Academy</h3>
+          <p>Free, hands‑on web security labs and theory.</p>
+          <p class="meta"><a href="https://portswigger.net/web-security" target="_blank" rel="noopener">portswigger.net/web-security</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>TryHackMe</h3>
+          <p>Room-based guided learning paths for beginners to intermediate.</p>
+          <p class="meta"><a href="https://tryhackme.com" target="_blank" rel="noopener">tryhackme.com</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>Hack The Box</h3>
+          <p>Hands‑on practice with realistic boxes and challenges.</p>
+          <p class="meta"><a href="https://www.hackthebox.com" target="_blank" rel="noopener">hackthebox.com</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>OverTheWire</h3>
+          <p>Wargames to learn and practice security concepts.</p>
+          <p class="meta"><a href="https://overthewire.org/wargames/" target="_blank" rel="noopener">overthewire.org</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>picoCTF</h3>
+          <p>Beginner‑friendly CTF from Carnegie Mellon.</p>
+          <p class="meta"><a href="https://picoctf.org" target="_blank" rel="noopener">picoctf.org</a></p>
+        </div>
+        <div class="card searchable">
+          <h3>OWASP</h3>
+          <p>Community projects like OWASP Top 10, WSTG, and more.</p>
+          <p class="meta"><a href="https://owasp.org" target="_blank" rel="noopener">owasp.org</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <section id="history">
+      <h2 class="section-title">Highlights in Hacking History</h2>
+      <div class="timeline">
+        <div class="event searchable">
+          <h4>1960s–70s: Phreaking → Early Computer Hacking</h4>
+          <p>Curiosity-driven exploration of systems led to modern security awareness.</p>
+        </div>
+        <div class="event searchable">
+          <h4>1988: Morris Worm → CERT coordination</h4>
+          <p>A landmark incident that catalyzed incident response and secure coding focus.</p>
+        </div>
+        <div class="event searchable">
+          <h4>1995: First Bug Bounty (Netscape)</h4>
+          <p>Vulnerability disclosure began to formalize with incentives.</p>
+        </div>
+        <div class="event searchable">
+          <h4>2001: OWASP Founded</h4>
+          <p>Community standards for web application security were born.</p>
+        </div>
+        <div class="event searchable">
+          <h4>2003: CEH Certification</h4>
+          <p>“Certified Ethical Hacker” helped formalize the profession.</p>
+        </div>
+        <div class="event searchable">
+          <h4>2010s: Bounty Programs Scale</h4>
+          <p>Major tech companies launched or expanded vulnerability reward programs.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <section id="disclaimer">
+      <div class="card">
+        <h3>Disclaimer</h3>
+        <p>This site provides high‑level educational information to promote security best practices. It does not provide step‑by‑step instructions for exploiting systems. Use tools only on systems you own or have explicit written permission to test. The authors are not responsible for misuse.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> EthicaHack. Built with a clean black/white aesthetic. Stay legal. Stay ethical.</div>
+    </div>
+  </footer>
+
+  <button id="toTop" class="to-top" title="Back to top">⬆ Back to top</button>
+
+  <script>
+    const $ = (sel, ctx=document) => ctx.querySelector(sel);
+    const q = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+    // Search (desktop + mobile share logic)
+    const desktopSearch = $('#site-search');
+    const mobileSearch = $('#site-search-m');
+
+    function doSearch(termRaw){
+      const term = (termRaw || '').trim().toLowerCase();
+      const items = q('.searchable');
+      let visible = 0;
+      items.forEach(el=>{
+        const txt = el.innerText.toLowerCase();
+        const match = !term || txt.includes(term);
+        el.classList.toggle('hidden', !match);
+        if(match) visible++;
+      });
+      let msg = $('#no-results');
+      if(!msg){
+        msg = document.createElement('div');
+        msg.id = 'no-results';
+        msg.className = 'meta';
+        msg.style.margin = '10px 0';
+        msg.textContent = 'No results found for your search.';
+        document.querySelector('main').appendChild(msg);
+      }
+      msg.style.display = (term && visible===0) ? 'block' : 'none';
+    }
+
+    desktopSearch?.addEventListener('input', e=>{
+      mobileSearch && (mobileSearch.value = e.target.value);
+      doSearch(e.target.value);
+    });
+    mobileSearch?.addEventListener('input', e=>{
+      desktopSearch && (desktopSearch.value = e.target.value);
+      doSearch(e.target.value);
+    });
+
+    // Smooth scroll for in-page links (respects reduced motion via CSS)
+    q('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        const target = document.querySelector(id);
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          // Close mobile panel on navigation
+          closeMenu();
+        }
+      })
+    });
+
+    // Back to top button
+    const toTop = $('#toTop');
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY > 450){ toTop.classList.add('show') } else { toTop.classList.remove('show') }
+    });
+    toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Mobile menu logic
+    const menuToggle = $('#menuToggle');
+    const menuPanel = $('#menuPanel');
+    function openMenu(){
+      menuPanel.classList.add('open');
+      menuPanel.hidden = false;
+      menuToggle.setAttribute('aria-expanded','true');
+      document.body.style.overflow = 'hidden'; // prevent background scroll
+    }
+    function closeMenu(){
+      menuPanel.classList.remove('open');
+      menuPanel.hidden = true;
+      menuToggle.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+    }
+    menuToggle?.addEventListener('click', ()=>{
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      isOpen ? closeMenu() : openMenu();
+    });
+    // Close when clicking outside panel on mobile
+    document.addEventListener('click', (e)=>{
+      const isSmall = window.matchMedia('(max-width: 860px)').matches;
+      if(!isSmall) return;
+      if(menuPanel.hidden) return;
+      if(!menuPanel.contains(e.target) && !menuToggle.contains(e.target)){
+        closeMenu();
+      }
+    });
+    // Close on escape
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') closeMenu();
+    });
+    // Close if resized to desktop
+    window.addEventListener('resize', ()=>{
+      if(window.matchMedia('(min-width: 861px)').matches){
+        closeMenu();
+      }
+    });
+
+    // Placeholder: AI Q&A box integration (optional)
+    // fetch('/api/ask', {method:'POST', body: JSON.stringify({q: ...})})
+  </script>
+</body>
+</html>
